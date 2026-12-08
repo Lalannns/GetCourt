@@ -9,7 +9,8 @@ import SwiftUI
 
 public struct SplashView: View {
     @Bindable var store: AppStorageStore
-    @State private var scaleEffect: CGFloat = 0.8
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var scaleEffect: CGFloat = 0.85
     @State private var opacityVal: Double = 0.0
 
     public var body: some View {
@@ -28,7 +29,8 @@ public struct SplashView: View {
                         .font(.system(size: 48, weight: .bold))
                         .foregroundColor(AppTheme.neonAccent)
                 }
-                .scaleEffect(scaleEffect)
+                .scaleEffect(reduceMotion ? 1.0 : scaleEffect)
+                .accessibilityHidden(true)
                 
                 Text("GET COURT")
                     .font(.system(size: 28, weight: .black))
@@ -42,15 +44,19 @@ public struct SplashView: View {
             }
             .opacity(opacityVal)
         }
-        .onAppear {
-            withAnimation(.spring(response: 0.8, dampingFraction: 0.6)) {
+        .task {
+            if reduceMotion {
                 scaleEffect = 1.0
                 opacityVal = 1.0
+            } else {
+                withAnimation(.spring(response: 0.7, dampingFraction: 0.7)) {
+                    scaleEffect = 1.0
+                    opacityVal = 1.0
+                }
             }
-            
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.8) {
-                store.transition(to: .unauthenticated)
-            }
+            try? await Task.sleep(for: .milliseconds(1500))
+            guard !Task.isCancelled else { return }
+            store.transition(to: .unauthenticated)
         }
     }
 }

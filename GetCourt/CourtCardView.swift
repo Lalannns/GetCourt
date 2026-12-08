@@ -5,7 +5,6 @@
 //  Created by Allan Auezkhan on 04.11.2026.
 //
 
-// CourtCardView.swift
 import SwiftUI
 
 public struct CourtCardView: View {
@@ -14,80 +13,76 @@ public struct CourtCardView: View {
     let onBook: () -> Void
     
     public var body: some View {
+        let isDark = store.isDarkMode
+
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .top) {
                 ZStack {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .fill(AppTheme.graphiteDark)
+                        .fill(AppTheme.darkCard(for: isDark))
                         .frame(width: 56, height: 56)
                     
                     Image(systemName: court.imageName)
-                        .font(.system(size: 24))
+                        .font(.title2)
                         .foregroundColor(AppTheme.neonAccent)
                 }
                 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(court.name)
-                        .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(AppTheme.textPrimary)
+                        .font(.headline.weight(.bold))
+                        .foregroundColor(AppTheme.textPrimary(for: isDark))
                     
                     Text(court.location)
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundColor(AppTheme.textSecondary)
+                        .font(.caption.weight(.medium))
+                        .foregroundColor(AppTheme.textSecondary(for: isDark))
                 }
                 
                 Spacer()
                 
                 HStack(spacing: 4) {
                     Image(systemName: "star.fill")
-                        .font(.system(size: 10))
+                        .font(.caption2)
                         .foregroundColor(AppTheme.neonAccent)
                     Text(String(format: "%.1f", court.rating))
-                        .font(.system(size: 12, weight: .bold))
-                        .foregroundColor(AppTheme.textPrimary)
+                        .font(.caption.weight(.bold))
+                        .foregroundColor(AppTheme.textPrimary(for: isDark))
                 }
                 .padding(.horizontal, 8)
                 .padding(.vertical, 4)
-                .background(AppTheme.graphiteDark)
-                .cornerRadius(8)
+                .background(AppTheme.darkCard(for: isDark), in: RoundedRectangle(cornerRadius: 8))
             }
-            
-            Divider()
-                .background(AppTheme.graphiteBorder)
             
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(court.surface)
-                        .font(.system(size: 11, weight: .semibold))
-                        .foregroundColor(AppTheme.textSecondary)
+                        .font(.caption.weight(.semibold))
+                        .foregroundColor(AppTheme.textSecondary(for: isDark))
                     
-                    Text("€\(court.pricePerHour) / hr")
-                        .font(.system(size: 15, weight: .black))
+                    Text(store.localization.formatHourlyRate(court.pricePerHour))
+                        .font(.subheadline.weight(.black))
                         .foregroundColor(AppTheme.neonAccent)
                 }
                 
                 Spacer()
                 
-                Button(action: {
+                Button {
                     Haptics.play(.light)
                     onBook()
-                }) {
+                } label: {
                     Text(store.localization.localized("book_court_btn"))
-                        .font(.system(size: 12, weight: .bold))
+                        .font(.caption.weight(.bold))
                         .foregroundColor(AppTheme.graphiteBlack)
                         .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
-                        .background(AppTheme.neonAccent)
-                        .cornerRadius(10)
+                        .frame(minHeight: AppTheme.minTouchTarget)
+                        .background(AppTheme.neonAccent, in: RoundedRectangle(cornerRadius: 10))
                 }
             }
         }
         .padding(16)
-        .background(AppTheme.graphiteCard)
-        .cornerRadius(AppTheme.standardCornerRadius)
+        .background(AppTheme.card(for: isDark), in: RoundedRectangle(cornerRadius: AppTheme.standardCornerRadius))
         .overlay(
             RoundedRectangle(cornerRadius: AppTheme.standardCornerRadius, style: .continuous)
-                .stroke(AppTheme.graphiteBorder, lineWidth: 1)
+                .stroke(AppTheme.border(for: isDark), lineWidth: 1)
         )
     }
 }

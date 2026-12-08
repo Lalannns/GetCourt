@@ -64,35 +64,42 @@ public struct MainTabView: View {
     }
     
     private var customTabBar: some View {
-        HStack {
+        let isDark = store.isDarkMode
+        return HStack {
             ForEach(TabItem.allCases, id: \.self) { tab in
+                let isSelected = selectedTab == tab
                 Spacer()
-                Button(action: {
+                Button {
                     Haptics.selection()
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                    withAnimation(.snappy(duration: 0.25)) {
                         selectedTab = tab
                     }
-                }) {
+                } label: {
                     VStack(spacing: 4) {
                         Image(systemName: tab.iconName)
                             .font(.system(size: 18, weight: .semibold))
                         Text(tab.title(using: store.localization))
-                            .font(.system(size: 10, weight: .bold))
+                            .font(.caption2.weight(.bold))
                     }
-                    .foregroundColor(selectedTab == tab ? AppTheme.neonAccent : AppTheme.textSecondary)
-                    .padding(.vertical, 8)
+                    .foregroundColor(
+                        isSelected
+                            ? (isDark ? AppTheme.neonAccent : AppTheme.textPrimary(for: false))
+                            : AppTheme.textSecondary(for: isDark)
+                    )
+                    .frame(minWidth: AppTheme.minTouchTarget, minHeight: AppTheme.minTouchTarget)
                 }
+                .accessibilityAddTraits(isSelected ? .isSelected : [])
                 Spacer()
             }
         }
         .padding(.horizontal, 16)
-        .padding(.top, 10)
-        .padding(.bottom, 24)
+        .padding(.top, 8)
+        .padding(.bottom, 22)
         .background(
-            AppTheme.graphiteCard
+            AppTheme.card(for: isDark)
                 .overlay(
                     Rectangle()
-                        .fill(AppTheme.graphiteBorder)
+                        .fill(AppTheme.border(for: isDark))
                         .frame(height: 1),
                     alignment: .top
                 )

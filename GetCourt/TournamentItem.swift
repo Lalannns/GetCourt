@@ -11,7 +11,7 @@ public enum TournamentCategory: String, CaseIterable, Identifiable {
     case global = "filter_global"
     case kazakhstan = "filter_kazakhstan"
     case news = "filter_news"
-    
+
     public var id: String { rawValue }
 }
 
@@ -26,7 +26,32 @@ public struct TournamentItem: Identifiable {
     public let prizeMoney: String?
     public let newsSnippet: String
     public let imageName: String
-    
+    public let isNewsHighlight: Bool
+
+    public init(
+        title: String,
+        category: TournamentCategory,
+        dates: String,
+        location: String,
+        surface: String,
+        categoryBadge: String,
+        prizeMoney: String?,
+        newsSnippet: String,
+        imageName: String,
+        isNewsHighlight: Bool = true
+    ) {
+        self.title = title
+        self.category = category
+        self.dates = dates
+        self.location = location
+        self.surface = surface
+        self.categoryBadge = categoryBadge
+        self.prizeMoney = prizeMoney
+        self.newsSnippet = newsSnippet
+        self.imageName = imageName
+        self.isNewsHighlight = isNewsHighlight
+    }
+
     public static let sampleItems: [TournamentItem] = [
         TournamentItem(
             title: "ATP 250 Almaty Open",
