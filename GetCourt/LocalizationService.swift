@@ -102,6 +102,21 @@ public final class LocalizationService {
             "add_favorites_hint": "Добавляйте корты в избранное в каталоге.",
             "favorite_courts_title": "Избранные корты",
             
+            // Payment & Host / Split
+            "payment_mode": "Режим оплаты",
+            "host_pays_all": "Я Хост (Оплатить всё)",
+            "split_payment": "Разделить оплату с игроками",
+            "host_summary": "Вы выступаете организатором (Хостом). Сумма спишется с вашей карты, остальные участники смогут вернуть вам свою долю.",
+            "split_summary": "Сумма разделена на участников. Ваша доля к оплате:",
+            "participants_count": "Количество участников",
+            "your_share": "ВАША ДОЛЯ К ОПЛАТЕ",
+            "split_created": "ЗАЯВКА НА СПЛИТ СОЗДАНА!",
+            "split_success_desc": "Ссылка на оплату отправлена участникам. Ожидайте подтверждения.",
+            "role_label": "Роль",
+            "host_full_role": "Хост (Полная оплата)",
+            "host_split_role": "Хост (Сплит)",
+            "create_and_share": "СОЗДАТЬ И ШЕРИТЬ",
+            
             // Profile
             "profile_title": "Профиль",
             "sparring_active": "Спарринг-радар активен",
@@ -224,6 +239,21 @@ public final class LocalizationService {
             "add_favorites_hint": "Каталогта корттарды таңдаулыларға қосыңыз.",
             "favorite_courts_title": "Таңдаулы корттар",
             
+            // Payment & Host / Split
+            "payment_mode": "Төлем режимі",
+            "host_pays_all": "Мен Хостпын (Барлығын төлеу)",
+            "split_payment": "Төлемді ойыншылармен бөлісу",
+            "host_summary": "Сіз ұйымдастырушы (Хост) ретінде әрекет етесіз. Сома сіздің картаңыздан шегеріледі, қалған қатысушылар өз үлесін қайтара алады.",
+            "split_summary": "Сома қатысушылар арасында бөлінді. Сіздің төлейтін үлесіңіз:",
+            "participants_count": "Қатысушылар саны",
+            "your_share": "СІЗДІҢ ТӨЛЕЙТІН ҮЛЕСІҢІЗ",
+            "split_created": "СПЛИТ ӨТІНІШІ ЖАСАЛДЫ!",
+            "split_success_desc": "Төлем сілтемесі қатысушыларға жіберілді. Растауды күтіңіз.",
+            "role_label": "Рөлі",
+            "host_full_role": "Хост (Толық төлем)",
+            "host_split_role": "Хост (Сплит)",
+            "create_and_share": "ЖАСАУ ЖӘНЕ БӨЛІСУ",
+            
             // Profile
             "profile_title": "Профиль",
             "sparring_active": "Спарринг-радар белсенді",
@@ -345,6 +375,21 @@ public final class LocalizationService {
             "no_favorites": "No Favorite Courts",
             "add_favorites_hint": "Add courts to your favorites in the catalog.",
             "favorite_courts_title": "Favorite Courts",
+            
+            // Payment & Host / Split
+            "payment_mode": "Payment Mode",
+            "host_pays_all": "I'm Host (Pay Full)",
+            "split_payment": "Split Payment with Players",
+            "host_summary": "You are acting as the Host. The full amount will be charged to your card, and players can reimburse you.",
+            "split_summary": "Amount split among participants. Your share to pay:",
+            "participants_count": "Participants Count",
+            "your_share": "YOUR SHARE TO PAY",
+            "split_created": "SPLIT REQUEST CREATED!",
+            "split_success_desc": "Payment link sent to participants. Awaiting confirmation.",
+            "role_label": "Role",
+            "host_full_role": "Host (Full Payment)",
+            "host_split_role": "Host (Split)",
+            "create_and_share": "CREATE & SHARE",
             
             // Profile
             "profile_title": "Profile",
