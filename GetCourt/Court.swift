@@ -31,8 +31,28 @@ public struct Court: Identifiable, Hashable {
     }
     
     public static let sampleCourts: [Court] = [
-        .init(name: "Grand Central Arena", surface: "Hard Court (Indoor)", location: "Mitte District", distance: "0.8 km", pricePerHour: 35, rating: 4.9, imageName: "tennis.racket", isAvailable: true),
-        .init(name: "Baseline Club & Courts", surface: "Clay (Outdoor)", location: "North Park", distance: "2.4 km", pricePerHour: 28, rating: 4.7, imageName: "figure.tennis", isAvailable: true),
+        .init(
+            id: "court-arena-1",
+            name: "Grand Central Arena",
+            surface: "Hard Court (Indoor)",
+            location: "Mitte District",
+            distance: "0.8 km",
+            pricePerHour: 35,
+            rating: 4.9,
+            imageName: "tennis.racket",
+            isAvailable: true
+        ),
+        .init(
+            id: "court-park-2",
+            name: "Baseline Club & Courts",
+            surface: "Clay (Outdoor)",
+            location: "North Park",
+            distance: "2.4 km",
+            pricePerHour: 28,
+            rating: 4.7,
+            imageName: "figure.tennis",
+            isAvailable: true
+        ),
         .init(name: "Metro Elite Tennis Hub", surface: "Synthetic Grass", location: "Westside", distance: "4.1 km", pricePerHour: 42, rating: 4.8, imageName: "sportscourt", isAvailable: false)
     ]
 }

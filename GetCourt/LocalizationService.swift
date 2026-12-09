@@ -178,6 +178,16 @@ public final class LocalizationService {
             "no_favorites": "Нет избранных кортов",
             "add_favorites_hint": "Добавляйте корты в избранное в каталоге.",
             "favorite_courts_title": "Избранные корты",
+
+            // Venue Assistant & FAQ
+            "rules_and_venue_faq": "Правила и FAQ площадки",
+            "faq_cancellation": "Условия отмены?",
+            "faq_indoor_shoes": "Обувь для зала?",
+            "faq_split_pay_deadline": "Дедлайн сплит-оплаты?",
+            "checking_venue_rules": "Проверяем правила площадки...",
+            "ask_venue_placeholder": "Спросите о правилах, парковке, дожде...",
+            "send_question": "Отправить вопрос",
+            "retry": "Повторить",
             
             // Payment & Host / Split
             "payment_mode": "Режим оплаты",
@@ -349,6 +359,16 @@ public final class LocalizationService {
             "no_favorites": "Таңдаулы корттар жоқ",
             "add_favorites_hint": "Каталогта корттарды таңдаулыларға қосыңыз.",
             "favorite_courts_title": "Таңдаулы корттар",
+
+            // Venue Assistant & FAQ
+            "rules_and_venue_faq": "Алаң ережелері және FAQ",
+            "faq_cancellation": "Бас тарту шарттары?",
+            "faq_indoor_shoes": "Зал аяқ киімі?",
+            "faq_split_pay_deadline": "Бөліп төлеу мерзімі?",
+            "checking_venue_rules": "Алаң ережелері тексерілуде...",
+            "ask_venue_placeholder": "Ережелер, тұрақ, ауа райы туралы сұраңыз...",
+            "send_question": "Сұрақ жіберу",
+            "retry": "Қайталау",
             
             // Payment & Host / Split
             "payment_mode": "Төлем режимі",
@@ -520,6 +540,16 @@ public final class LocalizationService {
             "no_favorites": "No Favorite Courts",
             "add_favorites_hint": "Add courts to your favorites in the catalog.",
             "favorite_courts_title": "Favorite Courts",
+
+            // Venue Assistant & FAQ
+            "rules_and_venue_faq": "Rules & Venue FAQ",
+            "faq_cancellation": "Cancellation policy?",
+            "faq_indoor_shoes": "Indoor shoe rules?",
+            "faq_split_pay_deadline": "Split-pay deadline?",
+            "checking_venue_rules": "Checking venue rules...",
+            "ask_venue_placeholder": "Ask about rules, parking, rain...",
+            "send_question": "Send question",
+            "retry": "Retry",
             
             // Payment & Host / Split
             "payment_mode": "Payment Option",

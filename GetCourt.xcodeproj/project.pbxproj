@@ -29,9 +29,22 @@
 		2C88CCD4309B6778005146B9 /* GetCourtUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GetCourtUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		2C9BCA2C30C81E8300231FD6 /* Exceptions for "GetCourt" folder in "GetCourt" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 2C88CCBC309B6773005146B9 /* GetCourt */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		2C88CCBF309B6773005146B9 /* GetCourt */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				2C9BCA2C30C81E8300231FD6 /* Exceptions for "GetCourt" folder in "GetCourt" target */,
+			);
 			path = GetCourt;
 			sourceTree = "<group>";
 		};
@@ -372,6 +385,7 @@
 				DEVELOPMENT_TEAM = V5TPPGF8TD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GetCourt/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -405,6 +419,7 @@
 				DEVELOPMENT_TEAM = V5TPPGF8TD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GetCourt/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;

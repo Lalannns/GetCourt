@@ -22,7 +22,7 @@ enum APIError: LocalizedError {
 final class APIClient {
     static let shared = APIClient()
     private let baseURL = "http://localhost:3000/api"
-    var useMock = true // Flip to false once Node/Docker backend is running
+    var useMock = false // Flip to false once Node/Docker backend is running
 
     func askCourtAssistant(courtId: String, question: String, language: String) async throws -> AskResponse {
         if useMock {

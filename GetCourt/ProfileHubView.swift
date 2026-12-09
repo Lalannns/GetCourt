@@ -24,7 +24,6 @@ public struct ProfileHubView: View {
                         topHeaderSection(isDark: isDark)
                         playerIdentitySection(isDark: isDark)
                         matchPerformanceLinkSection(isDark: isDark)
-                        languageSelectorSection(isDark: isDark)
                         settingsSection(isDark: isDark)
                         logOutSection(isDark: isDark)
                     }
@@ -151,76 +150,89 @@ public struct ProfileHubView: View {
     }
 
     @ViewBuilder
-    private func languageSelectorSection(isDark: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SectionHeader(
-                title: store.localization.localized("language_section"),
-                subtitle: store.localization.localized("select_language"),
+    private func settingsSection(isDark: Bool) -> some View {
+        VStack(spacing: 8) {
+            languageRow(isDark: isDark)
+
+            toggleRow(
+                icon: "iphone.gen3",
+                title: store.localization.localized("ios_haptics"),
+                subtitle: store.localization.localized("ios_haptics_sub"),
+                isOn: $hapticsEnabled,
                 isDark: isDark
             )
 
-            HStack(spacing: 8) {
-                ForEach(AppLanguage.allCases) { lang in
-                    let isSelected = store.localization.currentLanguage == lang
-                    Button {
+            toggleRow(
+                icon: "moon.fill",
+                title: store.localization.localized("dark_mode"),
+                subtitle: store.localization.localized("dark_mode_sub"),
+                isOn: Binding(
+                    get: { store.isDarkMode },
+                    set: { newValue in
                         if hapticsEnabled { Haptics.selection() }
-                        store.localization.currentLanguage = lang
-                    } label: {
-                        VStack(spacing: 2) {
-                            Text(lang.rawValue)
-                                .font(.subheadline.weight(.bold))
-                                .foregroundColor(isSelected ? AppTheme.graphiteBlack : AppTheme.textPrimary(for: isDark))
-                            Text(langSubtitle(for: lang))
-                                .font(.caption2.weight(.medium))
-                                .foregroundColor(
-                                    isSelected
-                                        ? AppTheme.graphiteBlack.opacity(0.8)
-                                        : AppTheme.textSecondary(for: isDark)
-                                )
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 52)
-                        .background(isSelected ? AppTheme.neonAccent : AppTheme.card(for: isDark))
-                        .clipShape(RoundedRectangle(cornerRadius: 12))
-                        .overlay(
-                            RoundedRectangle(cornerRadius: 12)
-                                .stroke(isSelected ? Color.clear : AppTheme.border(for: isDark), lineWidth: 1)
-                        )
+                        store.isDarkMode = newValue
                     }
-                    .accessibilityAddTraits(isSelected ? .isSelected : [])
-                }
-            }
+                ),
+                isDark: isDark
+            )
         }
     }
 
     @ViewBuilder
-    private func settingsSection(isDark: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SectionHeader(title: store.localization.localized("app_preferences"), isDark: isDark)
+    private func languageRow(isDark: Bool) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: "globe")
+                .font(.headline)
+                .foregroundColor(AppTheme.neonAccent)
+                .frame(width: 36, height: 36)
+                .background(AppTheme.darkCard(for: isDark), in: RoundedRectangle(cornerRadius: 10))
 
-            VStack(spacing: 8) {
-                toggleRow(
-                    icon: "iphone.gen3",
-                    title: store.localization.localized("ios_haptics"),
-                    subtitle: store.localization.localized("ios_haptics_sub"),
-                    isOn: $hapticsEnabled,
-                    isDark: isDark
-                )
+            Text(store.localization.localized("select_language"))
+                .font(.subheadline.weight(.bold))
+                .foregroundColor(AppTheme.textPrimary(for: isDark))
+                .lineLimit(1)
 
-                toggleRow(
-                    icon: "moon.fill",
-                    title: store.localization.localized("dark_mode"),
-                    subtitle: store.localization.localized("dark_mode_sub"),
-                    isOn: Binding(
-                        get: { store.isDarkMode },
-                        set: { newValue in
-                            if hapticsEnabled { Haptics.selection() }
-                            store.isDarkMode = newValue
+            Spacer()
+
+            Menu {
+                ForEach(AppLanguage.allCases) { lang in
+                    Button {
+                        if hapticsEnabled { Haptics.selection() }
+                        store.localization.currentLanguage = lang
+                    } label: {
+                        HStack {
+                            Text(lang.rawValue)
+                            if store.localization.currentLanguage == lang {
+                                Image(systemName: "checkmark")
+                            }
                         }
-                    ),
-                    isDark: isDark
+                    }
+                }
+            } label: {
+                HStack(spacing: 6) {
+                    Text(store.localization.currentLanguage.rawValue)
+                        .font(.subheadline.weight(.semibold))
+                    Image(systemName: "chevron.down")
+                        .font(.caption.weight(.bold))
+                }
+                .foregroundColor(AppTheme.textPrimary(for: isDark))
+                .padding(.horizontal, 12)
+                .padding(.vertical, 8)
+                .background(AppTheme.darkCard(for: isDark), in: RoundedRectangle(cornerRadius: 10))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10)
+                        .stroke(AppTheme.border(for: isDark), lineWidth: 1)
                 )
             }
+            .buttonStyle(.plain)
         }
+        .padding(12)
+        .frame(minHeight: AppTheme.minTouchTarget)
+        .background(AppTheme.card(for: isDark), in: RoundedRectangle(cornerRadius: 12))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12)
+                .stroke(AppTheme.border(for: isDark), lineWidth: 1)
+        )
     }
 
     @ViewBuilder
@@ -251,14 +263,6 @@ public struct ProfileHubView: View {
                 .frame(maxWidth: .infinity)
         }
         .padding(.top, 4)
-    }
-
-    private func langSubtitle(for lang: AppLanguage) -> String {
-        switch lang {
-        case .russian: return "RU"
-        case .kazakh: return "KK"
-        case .english: return "EN"
-        }
     }
 
     private func toggleRow(icon: String, title: String, subtitle: String, isOn: Binding<Bool>, isDark: Bool) -> some View {
@@ -293,3 +297,5 @@ public struct ProfileHubView: View {
         )
     }
 }
+
+
